@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server';
-import webpush from 'web-push';
+import { sendNotification, setVapidDetails } from 'web-push';
 import { GoogleGenAI } from '@google/genai';
 import { createClient } from '@supabase/supabase-js';
 
-webpush.setVapidDetails(
+setVapidDetails(
   process.env.VAPID_EMAIL!,
   process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!,
   process.env.VAPID_PRIVATE_KEY!
@@ -35,7 +35,7 @@ export async function GET(req: Request) {
 
   const { data: subs } = await supabase.from('push_subscriptions').select('*');
   for (const sub of subs || []) {
-    await webpush.sendNotification(
+    await sendNotification(
       { endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } },
       JSON.stringify({ title: 'Maya', body: text })
     );
