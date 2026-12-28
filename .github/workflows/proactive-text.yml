@@ -1,0 +1,16 @@
+name: Proactive Text
+
+on:
+  schedule:
+    # Runs every 2 hours between 9:00 AM IST and 11:00 PM IST
+    - cron: '30 3,5,7,9,11,13,15,17 * * *'
+  workflow_dispatch: # Lets you trigger a test run manually from GitHub
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Maya check-in
+        run: |
+          curl -f -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            https://maya-ai-six.vercel.app/api/cron
